@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://greenfriendnursery.github.io/sitemap.xml
+Sitemap: https://greenfriendnursery.com/sitemap.xml
