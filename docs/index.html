@@ -10,13 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Green Friend — আমের গাছ, মালদা ও মুর্শিদাবাদ">
 <meta property="og:description" content="৮ ফুট হাইটের আমের গাছ — মালদা ও মুর্শিদাবাদের বিখ্যাত আম গাছ, কম দামে, ১০০% গ্যারান্টি সহ।">
-<meta property="og:url" content="https://greenfriendnursery.github.io/">
+<meta property="og:url" content="https://greenfriendnursery.com/">
 <meta property="og:site_name" content="Green Friend">
 <meta property="og:locale" content="en_IN">
 <meta property="og:locale:alternate" content="bn_IN">
 <meta property="og:locale:alternate" content="hi_IN">
-<meta property="og:image" content="https://greenfriendnursery.github.io/og-cover.jpg">
-<meta property="og:image:secure_url" content="https://greenfriendnursery.github.io/og-cover.jpg">
+<meta property="og:image" content="https://greenfriendnursery.com/og-cover.jpg">
+<meta property="og:image:secure_url" content="https://greenfriendnursery.com/og-cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,8 +24,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Green Friend — আমের গাছ, মালদা ও মুর্শিদাবাদ">
 <meta name="twitter:description" content="৮ ফুট হাইটের আমের গাছ — কম দামে, ১০০% গ্যারান্টি সহ। ঘরে ডেলিভারি, ক্যাশ অন ডেলিভারি।">
-<meta name="twitter:image" content="https://greenfriendnursery.github.io/og-cover.jpg">
-<link rel="canonical" href="https://greenfriendnursery.github.io/">
+<meta name="twitter:image" content="https://greenfriendnursery.com/og-cover.jpg">
+<link rel="canonical" href="https://greenfriendnursery.com/">
 <link rel="preload" as="image" href="products/sb-langra-mango-1.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,7 @@
   "@type": "Store",
   "name": "Green Friend",
   "description": "আমের গাছ — মালদা ও মুর্শিদাবাদের বিখ্যাত আম গাছ পাওয়া যাবে। গাছের হাইট ৮ ফুট, কম দামে, ১০০% গ্যারান্টি সহ।",
-  "url": "https://greenfriendnursery.github.io/",
+  "url": "https://greenfriendnursery.com/",
   "telephone": "+919563205299",
   "email": "mobasserhoque@gmail.com",
   "openingHours": "Mo-Su 09:00-21:00",
@@ -1147,8 +1147,8 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function money(n) { var v = Number(n) || 0; return "\u20B9" + v.toLocaleString("en-IN", { maximumFractionDigits: 0 }); }
   // Photos stored in the database still carry the old GitHub Pages host; point them at the new one.
-  var OLD_HOSTS = ["https://greenfriend9563.github.io/green-friend-app/", "https://greenfriendnursery.github.io/greenfriendnursery/"];
-  var NEW_HOST = "https://greenfriendnursery.github.io/";
+  var OLD_HOSTS = ["https://greenfriend9563.github.io/green-friend-app/", "https://greenfriendnursery.github.io/greenfriendnursery/", "https://greenfriendnursery.github.io/"];
+  var NEW_HOST = "https://greenfriendnursery.com/";
   function fixHost(url) {
     var s = String(url || "");
     for (var i = 0; i < OLD_HOSTS.length; i++) s = s.split(OLD_HOSTS[i]).join(NEW_HOST);
@@ -1156,7 +1156,7 @@
   }
   function img(url) { if (!url) return ""; return fixHost(String(url)).replace(/%2520/g, "%20").replace(/ /g, "%20"); }
   // Grid cards load 400px thumbnails from the same GitHub folder to keep scrolling light.
-  var GH_PRODUCTS = "https://greenfriendnursery.github.io/products/";
+  var GH_PRODUCTS = "https://greenfriendnursery.com/products/";
   function thumbUrl(url) {
     var u = img(url);
     if (u.indexOf(GH_PRODUCTS) !== 0) return u;
