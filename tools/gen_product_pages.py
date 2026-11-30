@@ -13,7 +13,7 @@ from datetime import date
 
 SUPABASE = "https://thiqwyltfgtluxizsaee.supabase.co"
 KEY = "sb_publishable_5QySg5h9PeB_uROILAiSww_hfkEk12B"
-SITE = "https://greenfriendnursery.github.io/"
+SITE = "https://greenfriendnursery.com/"
 OLD_HOSTS = [
     "https://greenfriend9563.github.io/green-friend-app/",
     "https://greenfriendnursery.github.io/greenfriendnursery/",
