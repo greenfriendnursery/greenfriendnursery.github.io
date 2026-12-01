@@ -17,6 +17,7 @@ SITE = "https://greenfriendnursery.com/"
 OLD_HOSTS = [
     "https://greenfriend9563.github.io/green-friend-app/",
     "https://greenfriendnursery.github.io/greenfriendnursery/",
+    "https://greenfriendnursery.github.io/",
 ]
 ROOT = os.environ.get("GF_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
