@@ -136,6 +136,7 @@
   /* ---- language gate shown right after the page opens ---- */
   .langGate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(20,22,17,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   .langGate.off{display:none}
+  .hasLang .langGate{display:none}
   .langGateCard{width:100%;max-width:392px;max-height:92vh;overflow:auto;background:#fff;border-radius:24px;padding:26px 22px 20px;text-align:center;box-shadow:0 26px 60px rgba(10,30,20,.35)}
   .langGateCard img{height:74px;display:block;margin:0 auto 12px}
   .langGateTitle{font-size:21px;font-weight:900;color:var(--ink);letter-spacing:-.2px}
@@ -551,6 +552,7 @@
   .spin{display:inline-block;width:16px;height:16px;border:2.5px solid #fff;border-top-color:transparent;border-radius:50%;animation:rot .7s linear infinite;vertical-align:middle}
   @keyframes rot{to{transform:rotate(360deg)}}
 </style>
+<script>try{if(localStorage.getItem("gf_lang"))document.documentElement.classList.add("hasLang");}catch(e){}</script>
 </head>
 <body>
 
@@ -2261,10 +2263,13 @@
 
   document.querySelectorAll("#lang button").forEach(function (b) { b.onclick = function () { setLang(b.getAttribute("data-l")); }; });
 
-  // Big language chooser shown right after the page opens (English is the default).
+  // Big language chooser: first visit only — after that the saved choice is remembered.
   (function () {
     var gate = document.getElementById("langGate");
     if (!gate) return;
+    var saved = null;
+    try { saved = localStorage.getItem("gf_lang"); } catch (e) {}
+    if (saved && TXT[saved]) { gate.classList.add("off"); return; }
     var buttons = gate.querySelectorAll("[data-g]");
     Array.prototype.forEach.call(buttons, function (b) {
       b.classList.toggle("on", b.getAttribute("data-g") === LANG);
