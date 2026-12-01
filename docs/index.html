@@ -1649,7 +1649,6 @@
     if (pi) pi.placeholder = t("pinPh");
     var ni = document.getElementById("nlName");
     if (ni) ni.placeholder = t("nlPh");
-    try { localStorage.setItem("gf_lang", LANG); } catch (e) {}
     applyHeroText();
   }
   function renderFaq() {
@@ -2258,6 +2257,7 @@
   function setLang(code) {
     if (!TXT[code]) return;
     LANG = code;
+    try { localStorage.setItem("gf_lang", LANG); } catch (e) {}
     applyLang();
   }
 
