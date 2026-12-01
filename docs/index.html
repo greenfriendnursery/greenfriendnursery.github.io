@@ -961,6 +961,12 @@
       emptyT: "গাছের তালিকা এইমাত্র সাজানো হচ্ছে",
       emptyS: "তালিকা দেখতে না পেলে সরাসরি WhatsApp করুন — আমরা ছবি ও দাম পাঠিয়ে দেব।",
       retryT: "🔄 আবার চেষ্টা করুন",
+      phoneErr: "মোবাইল নম্বর ১০–১৫ সংখ্যার হতে হবে",
+      passErr: "পাসওয়ার্ড কমপক্ষে ৬ অক্ষর",
+      pinErr: "PIN কোড ৬ সংখ্যার হতে হবে",
+      upiErr: "UTR ১২ সংখ্যার হতে হবে",
+      refUsed: "এই রেফারেন্স আগে ব্যবহার হয়েছে।",
+      loginErr: "লগইন ব্যর্থ",
       waMsg: "নমস্কার! আমি Green Friend-এ অর্ডার করতে চাই",
       waProduct: "নমস্কার! আমি এই গাছটি নিতে চাই: {0} — দাম {1}",
       pinT: "ডেলিভারি চেক করুন", pinS: "আপনার PIN কোডে ডেলিভারি হয় কিনা", pinPh: "PIN কোড (৬ সংখ্যা)", pinBtn: "চেক করুন", pinChecking: "ডেলিভারি চেক হচ্ছে…", pinFail: "এই PIN কোডে এখন ডেলিভারি পাওয়া যাচ্ছে না — WhatsApp-এ জিজ্ঞাসা করুন", pinOk: "{0} — ডেলিভারি হবে", pinCharge: "চার্জ",
@@ -1025,6 +1031,12 @@
       emptyT: "The plant list is being arranged",
       emptyS: "If you cannot see the list, message us on WhatsApp — we will send photos and prices.",
       retryT: "🔄 Try again",
+      phoneErr: "Phone number must be 10–15 digits",
+      passErr: "Password must be at least 6 characters",
+      pinErr: "PIN code must be 6 digits",
+      upiErr: "UTR must be 12 digits",
+      refUsed: "This reference was already used.",
+      loginErr: "Login failed",
       waMsg: "Hello! I would like to order from Green Friend",
       waProduct: "Hello! I would like this plant: {0} — {1}",
       pinT: "Check delivery", pinS: "Is delivery available at your PIN?", pinPh: "PIN code (6 digits)", pinBtn: "Check", pinChecking: "Checking delivery…", pinFail: "Delivery is not available at this PIN right now — please ask on WhatsApp", pinOk: "Delivered by {0}", pinCharge: "Charge",
@@ -1089,6 +1101,12 @@
       emptyT: "पौधों की सूची तैयार हो रही है",
       emptyS: "सूची न दिखे तो सीधे WhatsApp करें — हम फोटो और दाम भेज देंगे।",
       retryT: "🔄 फिर कोशिश करें",
+      phoneErr: "मोबाइल नंबर 10–15 अंकों का होना चाहिए",
+      passErr: "पासवर्ड कम से कम 6 अक्षरों का होना चाहिए",
+      pinErr: "PIN कोड 6 अंकों का होना चाहिए",
+      upiErr: "UTR 12 अंकों का होना चाहिए",
+      refUsed: "यह रेफरेंस पहले इस्तेमाल हो चुका है।",
+      loginErr: "लॉगिन विफल",
       waMsg: "नमस्ते! मैं Green Friend से ऑर्डर करना चाहता हूँ",
       waProduct: "नमस्ते! मुझे यह पौधा चाहिए: {0} — {1}",
       pinT: "डिलीवरी चेक करें", pinS: "आपके PIN कोड पर डिलीवरी होगी?", pinPh: "PIN कोड (6 अंक)", pinBtn: "चेक करें", pinChecking: "डिलीवरी जाँची जा रही है…", pinFail: "इस PIN कोड पर अभी डिलीवरी नहीं हो सकती — WhatsApp पर पूछें", pinOk: "{0} से डिलीवरी", pinCharge: "चार्ज",
@@ -1328,8 +1346,8 @@
     var pass = document.getElementById("authPass").value;
     var name = document.getElementById("authName").value.trim();
     var digits = phone.replace(/\D/g, "");
-    if (digits.length < 10 || digits.length > 15) { showErr(t("phone") + " — 10–15 সংখ্যা"); return; }
-    if (pass.length < 6) { showErr("পাসওয়ার্ড কমপক্ষে ৬ অক্ষর"); return; }
+    if (digits.length < 10 || digits.length > 15) { showErr(t("phoneErr")); return; }
+    if (pass.length < 6) { showErr(t("passErr")); return; }
     if (authMode === "signup" && name.length < 2) { showErr(t("name") + " দিন"); return; }
     var btn = document.getElementById("authBtn");
     btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
@@ -1346,12 +1364,12 @@
         for (var ei = 0; ei < emails.length; ei++) {
           var r2 = await sb.auth.signInWithPassword({ email: emails[ei], password: pass });
           if (!r2.error && r2.data && r2.data.session) { session = r2.data.session; break; }
-          lastError = r2.error || new Error("লগইন ব্যর্থ");
+          lastError = r2.error || new Error(t("loginErr"));
         }
-        if (!session) throw lastError || new Error("লগইন ব্যর্থ");
+        if (!session) throw lastError || new Error(t("loginErr"));
       }
       await showOrderBox();
-    } catch (e) { showErr(e.message || "লগইন ব্যর্থ"); }
+    } catch (e) { showErr(e.message || t("loginErr")); }
     finally { btn.disabled = false; btn.innerHTML = t("continue"); }
   }
   async function signOutWeb() {
@@ -1518,8 +1536,8 @@
     var addr = document.getElementById("orderAddr").value.trim();
     var pin = document.getElementById("orderPin").value.trim();
     if (addr.length < 8) { showErr(t("address") + " — সম্পূর্ণ লিখুন"); return; }
-    if (!/^\d{6}$/.test(pin)) { showErr(t("pincode") + " — ৬ সংখ্যা"); return; }
-    if (!cart.length) { showErr("কার্ট খালি"); return; }
+    if (!/^\d{6}$/.test(pin)) { showErr(t("pinErr")); return; }
+    if (!cart.length) { showErr(t("cartEmptyT")); return; }
 
     var ref = "";
     if (selectedMethod === "upi_manual" || selectedMethod === "bank_transfer") {
@@ -1530,7 +1548,7 @@
       // uniqueness check
       try {
         var chk = await sb.from("orders").select("id").eq("payment_reference", ref).limit(1);
-        if (chk.data && chk.data.length) { showErr("এই রেফারেন্স আগে ব্যবহার হয়েছে।"); return; }
+        if (chk.data && chk.data.length) { showErr(t("refUsed")); return; }
       } catch (e) {}
     }
 
@@ -2273,7 +2291,7 @@
     if (pin) pin.addEventListener("submit", async function (ev) {
       ev.preventDefault();
       var v = (document.getElementById("pinIn").value || "").replace(/\D/g, "").slice(0, 6);
-      if (!/^\d{6}$/.test(v)) { toast("PIN কোড ৬ সংখ্যার লিখুন"); return; }
+      if (!/^\d{6}$/.test(v)) { toast(t("pinErr")); return; }
       var out = document.getElementById("pinOut");
       if (!out) {
         out = document.createElement("div");
