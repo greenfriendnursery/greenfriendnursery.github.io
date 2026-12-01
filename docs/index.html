@@ -967,6 +967,8 @@
       upiErr: "UTR ১২ সংখ্যার হতে হবে",
       refUsed: "এই রেফারেন্স আগে ব্যবহার হয়েছে।",
       loginErr: "লগইন ব্যর্থ",
+      nameErr: "আপনার নাম লিখুন",
+      addrErr: "সম্পূর্ণ অ্যাড্রেস লিখুন",
       waMsg: "নমস্কার! আমি Green Friend-এ অর্ডার করতে চাই",
       waProduct: "নমস্কার! আমি এই গাছটি নিতে চাই: {0} — দাম {1}",
       pinT: "ডেলিভারি চেক করুন", pinS: "আপনার PIN কোডে ডেলিভারি হয় কিনা", pinPh: "PIN কোড (৬ সংখ্যা)", pinBtn: "চেক করুন", pinChecking: "ডেলিভারি চেক হচ্ছে…", pinFail: "এই PIN কোডে এখন ডেলিভারি পাওয়া যাচ্ছে না — WhatsApp-এ জিজ্ঞাসা করুন", pinOk: "{0} — ডেলিভারি হবে", pinCharge: "চার্জ",
@@ -1037,6 +1039,8 @@
       upiErr: "UTR must be 12 digits",
       refUsed: "This reference was already used.",
       loginErr: "Login failed",
+      nameErr: "Please enter your name",
+      addrErr: "Please enter the full address",
       waMsg: "Hello! I would like to order from Green Friend",
       waProduct: "Hello! I would like this plant: {0} — {1}",
       pinT: "Check delivery", pinS: "Is delivery available at your PIN?", pinPh: "PIN code (6 digits)", pinBtn: "Check", pinChecking: "Checking delivery…", pinFail: "Delivery is not available at this PIN right now — please ask on WhatsApp", pinOk: "Delivered by {0}", pinCharge: "Charge",
@@ -1107,6 +1111,8 @@
       upiErr: "UTR 12 अंकों का होना चाहिए",
       refUsed: "यह रेफरेंस पहले इस्तेमाल हो चुका है।",
       loginErr: "लॉगिन विफल",
+      nameErr: "कृपया अपना नाम लिखें",
+      addrErr: "कृपया पूरा पता लिखें",
       waMsg: "नमस्ते! मैं Green Friend से ऑर्डर करना चाहता हूँ",
       waProduct: "नमस्ते! मुझे यह पौधा चाहिए: {0} — {1}",
       pinT: "डिलीवरी चेक करें", pinS: "आपके PIN कोड पर डिलीवरी होगी?", pinPh: "PIN कोड (6 अंक)", pinBtn: "चेक करें", pinChecking: "डिलीवरी जाँची जा रही है…", pinFail: "इस PIN कोड पर अभी डिलीवरी नहीं हो सकती — WhatsApp पर पूछें", pinOk: "{0} से डिलीवरी", pinCharge: "चार्ज",
@@ -1348,7 +1354,7 @@
     var digits = phone.replace(/\D/g, "");
     if (digits.length < 10 || digits.length > 15) { showErr(t("phoneErr")); return; }
     if (pass.length < 6) { showErr(t("passErr")); return; }
-    if (authMode === "signup" && name.length < 2) { showErr(t("name") + " দিন"); return; }
+    if (authMode === "signup" && name.length < 2) { showErr(t("nameErr")); return; }
     var btn = document.getElementById("authBtn");
     btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
     try {
@@ -1535,7 +1541,7 @@
     hideErr();
     var addr = document.getElementById("orderAddr").value.trim();
     var pin = document.getElementById("orderPin").value.trim();
-    if (addr.length < 8) { showErr(t("address") + " — সম্পূর্ণ লিখুন"); return; }
+    if (addr.length < 8) { showErr(t("addrErr")); return; }
     if (!/^\d{6}$/.test(pin)) { showErr(t("pinErr")); return; }
     if (!cart.length) { showErr(t("cartEmptyT")); return; }
 
@@ -1543,7 +1549,7 @@
     if (selectedMethod === "upi_manual" || selectedMethod === "bank_transfer") {
       var el = document.getElementById("payRef");
       ref = el ? el.value.trim().replace(/\s+/g, "").toUpperCase() : "";
-      if (selectedMethod === "upi_manual" && !/^\d{12}$/.test(ref)) { showErr(t("upiRef") + " — ১২ সংখ্যা"); return; }
+      if (selectedMethod === "upi_manual" && !/^\d{12}$/.test(ref)) { showErr(t("upiErr")); return; }
       if (selectedMethod === "bank_transfer" && !/^[A-Z0-9]{6,22}$/.test(ref)) { showErr(t("bankRef")); return; }
       // uniqueness check
       try {
