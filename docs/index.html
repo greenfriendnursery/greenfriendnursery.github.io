@@ -960,6 +960,7 @@
       successNote: "আমরা শীঘ্রই যোগাযোগ করব। WhatsApp-এ ট্র্যাকিং পেতে চাপুন।",
       emptyT: "গাছের তালিকা এইমাত্র সাজানো হচ্ছে",
       emptyS: "তালিকা দেখতে না পেলে সরাসরি WhatsApp করুন — আমরা ছবি ও দাম পাঠিয়ে দেব।",
+      retryT: "🔄 আবার চেষ্টা করুন",
       waMsg: "নমস্কার! আমি Green Friend-এ অর্ডার করতে চাই",
       waProduct: "নমস্কার! আমি এই গাছটি নিতে চাই: {0} — দাম {1}",
       pinT: "ডেলিভারি চেক করুন", pinS: "আপনার PIN কোডে ডেলিভারি হয় কিনা", pinPh: "PIN কোড (৬ সংখ্যা)", pinBtn: "চেক করুন", pinChecking: "ডেলিভারি চেক হচ্ছে…", pinFail: "এই PIN কোডে এখন ডেলিভারি পাওয়া যাচ্ছে না — WhatsApp-এ জিজ্ঞাসা করুন", pinOk: "{0} — ডেলিভারি হবে", pinCharge: "চার্জ",
@@ -1023,6 +1024,7 @@
       successNote: "We will contact you shortly. Tap WhatsApp for tracking.",
       emptyT: "The plant list is being arranged",
       emptyS: "If you cannot see the list, message us on WhatsApp — we will send photos and prices.",
+      retryT: "🔄 Try again",
       waMsg: "Hello! I would like to order from Green Friend",
       waProduct: "Hello! I would like this plant: {0} — {1}",
       pinT: "Check delivery", pinS: "Is delivery available at your PIN?", pinPh: "PIN code (6 digits)", pinBtn: "Check", pinChecking: "Checking delivery…", pinFail: "Delivery is not available at this PIN right now — please ask on WhatsApp", pinOk: "Delivered by {0}", pinCharge: "Charge",
@@ -1086,6 +1088,7 @@
       successNote: "हम जल्द संपर्क करेंगे। ट्रैकिंग के लिए WhatsApp पर दबाएँ।",
       emptyT: "पौधों की सूची तैयार हो रही है",
       emptyS: "सूची न दिखे तो सीधे WhatsApp करें — हम फोटो और दाम भेज देंगे।",
+      retryT: "🔄 फिर कोशिश करें",
       waMsg: "नमस्ते! मैं Green Friend से ऑर्डर करना चाहता हूँ",
       waProduct: "नमस्ते! मुझे यह पौधा चाहिए: {0} — {1}",
       pinT: "डिलीवरी चेक करें", pinS: "आपके PIN कोड पर डिलीवरी होगी?", pinPh: "PIN कोड (6 अंक)", pinBtn: "चेक करें", pinChecking: "डिलीवरी जाँची जा रही है…", pinFail: "इस PIN कोड पर अभी डिलीवरी नहीं हो सकती — WhatsApp पर पूछें", pinOk: "{0} से डिलीवरी", pinCharge: "चार्ज",
@@ -1763,8 +1766,10 @@
         ' <button type="button" class="s-clear" onclick="clearSearch()">' + esc(t("searchClear")) + "</button></div>";
     }
     if (!list.length) {
+      var retryBtn = state.products.length ? "" :
+        '<button type="button" class="btn btn-solid" style="margin:0 8px 10px 0" onclick="retryProducts()">' + esc(t("retryT")) + "</button>";
       grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><b>' + esc(t("emptyT")) + "</b>" + esc(t("emptyS")) +
-        '<div style="margin-top:14px"><a class="btn btn-solid" href="' + wa(t("waMsg")) + '">💬 WhatsApp</a></div></div>';
+        '<div style="margin-top:14px">' + retryBtn + '<a class="btn btn-solid" href="' + wa(t("waMsg")) + '">💬 WhatsApp</a></div></div>';
       return;
     }
     var shown = Math.min(state.shown, list.length);
@@ -2108,6 +2113,29 @@
     } catch (e) {}
     return rows;
   }
+  // Slow or failed product load: retry quietly, and give the visitor a button if it stays empty.
+  var loadTries = 0;
+  function retryProducts() {
+    if (window.__gfBusy) return;
+    window.__gfBusy = true;
+    fetchProducts().then(function (rows) {
+      window.__gfBusy = false;
+      if (Array.isArray(rows) && rows.length) {
+        state.products = rows;
+        try { localStorage.setItem("gf_products", JSON.stringify({ t: Date.now(), d: rows })); } catch (e) {}
+        renderChips(); renderProducts(); renderFruit(); renderMango(); renderMed(); renderCats(); renderFooterCats();
+        deepLinkAdd();
+      } else {
+        scheduleLoadRetry();
+      }
+    }).catch(function () { window.__gfBusy = false; scheduleLoadRetry(); });
+  }
+  window.retryProducts = retryProducts;
+  function scheduleLoadRetry() {
+    if (state.products.length || loadTries >= 2) return;
+    loadTries += 1;
+    setTimeout(retryProducts, 1500 * loadTries);
+  }
   // Product pages link here as ?add=<id>&size=<label> — put the plant straight in the cart.
   function deepLinkAdd() {
     try {
@@ -2198,6 +2226,7 @@
       applyHeroText();
     }
     deepLinkAdd();
+    scheduleLoadRetry();
   }
 
   function setLang(code) {
