@@ -161,7 +161,7 @@
     <div id="loginErr" class="err hide"></div>
     <div class="field">
       <label>মোবাইল নম্বর / Mobile number</label>
-      <input id="loginPhone" type="text" inputmode="tel" autocomplete="username" placeholder="9563205299" required>
+      <input id="loginPhone" type="text" inputmode="tel" autocomplete="username" placeholder="8918962894" required>
     </div>
     <div class="field">
       <label>পাসওয়ার্ড / Password</label>
@@ -584,8 +584,8 @@
     if (!v) return "";
     try { return new Date(v).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return String(v); }
   }
-  // The app turns 9563205299 into +919563205299 and stores the auth account as
-  // gf919563205299@phone.greenfriend.invalid. Try that first, then the older
+  // The app turns 8918962894 into +918918962894 and stores the auth account as
+  // gf918918962894@phone.greenfriend.invalid. Try that first, then the older
   // 10-digit form for accounts created before this fix.
   function loginEmails(v) {
     var raw = String(v || "").trim();
@@ -710,7 +710,7 @@
     } catch (e) {
       saveSession(null);
       var msg = e.message || "Login failed";
-      if (/invalid login credentials/i.test(msg)) msg = "ফোন নম্বর বা পাসওয়ার্ড মেলেনি। অ্যাপে যে নম্বর ও পাসওয়ার্ড দিয়ে লগইন করেন সেটাই দিন (যেমন 9563205299 বা +919563205299)।" + (emails && emails[0] ? " [ID: " + emails[0] + "]" : "");
+      if (/invalid login credentials/i.test(msg)) msg = "ফোন নম্বর বা পাসওয়ার্ড মেলেনি। অ্যাপে যে নম্বর ও পাসওয়ার্ড দিয়ে লগইন করেন সেটাই দিন (যেমন 8918962894 বা +918918962894)।" + (emails && emails[0] ? " [ID: " + emails[0] + "]" : "");
       showErr("loginErr", msg);
     } finally {
       btn.disabled = false; btn.textContent = "লগইন করুন / Sign in";
