@@ -42,7 +42,7 @@ https://github.com/greenfriendnursery/greenfriendnursery.github.io/releases/late
 
 ## 📞 যোগাযোগ
 
-- WhatsApp: [**+91 95632 05299**](https://wa.me/919563205299)
+- WhatsApp: [**+91 89189 62894**](https://wa.me/918918962894)
 - ইমেইল: **mobasserhoque@gmail.com**
 - অর্ডার / সাপোর্ট: সকাল ৯টা – রাত ৯টা
 
