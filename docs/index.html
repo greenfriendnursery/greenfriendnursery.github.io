@@ -1248,7 +1248,7 @@
   function cartSubtotal() { return cart.reduce(function (a, c) { return a + unitPrice(c) * c.qty; }, 0); }
   function deliveryRule() {
     var ps = paySettings || {};
-    var charge = Number(ps.delivery_charge || 0) || 0;
+    var charge = ps.delivery_charge == null ? 150 : (Number(ps.delivery_charge) || 0);
     var freeAbove = ps.free_delivery_above == null ? 1000 : (Number(ps.free_delivery_above) || 0);
     return { charge: charge, freeAbove: freeAbove };
   }
